@@ -59,15 +59,14 @@ git clone -b uv --single-branch https://github.com/groknut/local-llm-notepad.git
 cd local-llm-notepad
 ```
 
-### 2. Synchronizing dependencies and activate `.venv`
+### 2. Synchronizing dependencies
 ```bash
 uv sync
-.venv\Scripts\activate
-cd src
 ```
+
 ### 3. Compile
 ```bash
-nuitka --standalone --enable-plugin=tk-inter --windows-console-mode=disable --onefile --output-filename=local-llm-notepad.exe main.py
+uv run nuitka --standalone --enable-plugin=tk-inter --windows-console-mode=disable --onefile --output-filename=local-llm-notepad.exe ./src/main.py
 ```
 
 ### 4. Add [`gemma-3-1b-it-Q4_K_M.gguf`](https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF/tree/main) (the default model) and run app
